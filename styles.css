@@ -594,3 +594,39 @@ h1, h2, .pwhen { font-family: var(--serif); }
 .big-row.sortable.dragging { background: var(--tint); }
 .hm.lx { border-color: var(--line); }
 .onb-or { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0; }
+
+/* ---------- Today redesign (from mock-ups): scrolling page, big ring, focus card, hormone card ---------- */
+#app.today { height: auto; min-height: 100dvh; overflow: visible; display: block; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+#app.today > * { flex: none; }
+.banner { padding: 10px 24px 10px 12px; }
+.banner .s-ico { width: 48px; height: 48px; }
+.banner .s-ico svg { width: 24px; height: 24px; }
+.banner h1 { font-size: 30px; }
+.banner small { font-size: 14px; }
+.phase-hero { padding: 14px 18px; border-radius: 28px; margin-bottom: 14px; gap: 18px; }
+.phase-hero .ring { flex: 0 0 150px; }
+.phase-hero .donut { max-width: 150px; }
+.phase-txt { gap: 6px; }
+.phase-hero .plabel { font-size: 13px; letter-spacing: 1.8px; }
+.phase-hero .pwhen { font-size: 25px; line-height: 1.12; }
+.phase-hero .pwhen.sm { font-size: 20px; }
+.focus { background: var(--primary); color: var(--on-primary); border-radius: 28px; padding: 20px 20px 18px; margin-bottom: 14px; }
+.focus small { display: block; font-size: 13px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 6px; }
+.focus h2 { font-family: var(--serif); font-size: 27px; font-weight: 700; line-height: 1.15; margin: 0 0 18px; }
+.fbtns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.fbtns button { background: none; border: 0; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; padding: 0; }
+.fbtns button span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--on-primary) 22%, transparent); }
+.fbtns svg { width: 24px; height: 24px; }
+.hcard { padding: 18px 18px 16px; margin-bottom: 8px; cursor: pointer; }
+.hcard h2 { font-size: 24px; margin: 0; }
+.hcard .legend { justify-content: flex-start; gap: 4px 14px; margin: 6px 0 10px; font-size: 14px; }
+.hcard .hchart { max-height: none; }
+.hcard .hnote { font-size: 16px; font-weight: 700; margin-top: 8px; line-height: 1.3; }
+.goinglink { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; background: none; border: 0; color: var(--brand); font-size: 15px; font-weight: 700; padding: 12px 0; }
+.goinglink svg { width: 14px; height: 14px; }
+.banner h1 { font-size: 28px; }
+.banner small { font-size: 13px; white-space: nowrap; }
+.hcard .legend { gap: 4px 11px; font-size: 13px; flex-wrap: nowrap; }
+.hcard .legend i { margin-right: 4px; }
+.hcard .legend span { white-space: nowrap; }
+.hcard .legend { gap: 4px 10px; font-size: 12.5px; justify-content: space-between; }

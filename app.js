@@ -120,6 +120,7 @@
     minus: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
     grip: '<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g>',
     leaf: '<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8"/>',
+    bowl: '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 4.500v2M12 3.500v3M15 4.500v2"/>',
     target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
     trend: '<path d="M3 17l6-6 4 4 8-8"/>',
     pencil: '<path d="M4 20h4L19 9l-4-4L4 16z M13.500 6.500l4 4"/>',
@@ -475,9 +476,9 @@
     var dt = parse(addDays(info.start, shown - 1));
     var t = ((shown - 0.5) * per - 90) * Math.PI / 180, mx = 150 + 108 * Math.cos(t), my = 150 + 108 * Math.sin(t);
     return '<svg class="donut" viewBox="0 0 300 300" role="img" aria-label="' + tr('Cycle day {d} of about {cl}, {phase}', { d: info.rawDay, cl: cl, phase: pt(info.phase) }) + '">' + parts + hits +
-      '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="13" fill="#A9C4E8" style="stroke:var(--ink)" stroke-width="3" pointer-events="none"/>' +
-      '<text x="150" y="168" text-anchor="middle" font-size="68" font-weight="700" style="font-family:var(--serif);fill:var(--ink)" pointer-events="none">' + dt.getDate() + '</text>' +
-      '<text x="150" y="204" text-anchor="middle" font-size="24" font-weight="500" style="fill:var(--ink)" pointer-events="none">' + MON_SHORT[dt.getMonth()] + '</text></svg>';
+      '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="13" style="fill:var(--accent);stroke:var(--ink)" stroke-width="3" pointer-events="none"/>' +
+      '<text x="150" y="128" text-anchor="middle" font-size="24" font-weight="500" style="fill:var(--ink)" pointer-events="none">' + tr('Day') + '</text>' +
+      '<text x="150" y="196" text-anchor="middle" font-size="76" font-weight="700" style="font-family:var(--serif);fill:var(--ink)" pointer-events="none">' + (pick ? shown : info.rawDay) + '</text></svg>';
   }
   function moonRing(info, whenShort, compact) {
     if (compact) return phaseRing(info);
@@ -580,7 +581,7 @@
   function phaseTxt(info) {
     if (ui.dayPick && ui.dayPick !== info.day) return dayDetails(info, ui.dayPick);
     var ph = PHASES[info.phase];
-    var whenShort = info.late ? tr('Period may be late') : info.phase === 'period' ? tr('Period day {n} of about {m}', { n: info.rawDay, m: db.settings.periodLength }) : tn('Period in about {n} day', 'Period in about {n} days', info.toPeriod);
+    var whenShort = info.late ? tr('Period may be late') : info.phase === 'period' ? tr('Your period is here') : info.phase === 'follicular' ? tr('Energy is building') : info.phase === 'ovulation' ? tr(info.rawDay === db.settings.cycleLength - 14 ? 'Ovulation likely today' : 'Ovulation is close') : tn('Period in about {n} day', 'Period in about {n} days', info.toPeriod);
     return '<span class="plabel" style="color:' + ph.text + '">' + pt(info.phase) + '</span><span class="pwhen">' + esc(whenShort) + '</span>';
   }
   /* Drag around the moon ring to scrub through the cycle days. Updates in place so the dragged element survives. */
@@ -672,6 +673,41 @@
 
       '<button class="plink" data-act="moonDay" data-d="' + d + '">' + tr('Back to today') + '</button>';
   }
+  var FOCUS = {
+    period: ['Rest first.', 'Eat warm.'],
+    follicular: ['Eat fresh.', 'Try something new.'],
+    ovulation: ['Eat colourful.', 'Go big.'],
+    luteal: ['Eat regularly.', 'Keep it gentle.']
+  };
+  function hormoneShortNote(info) {
+    if (info.late) return 'Hormones are likely still low.';
+    if (info.phase === 'period') return 'All hormones are at their lowest.';
+    if (info.phase === 'follicular') return 'Estrogen is climbing.';
+    if (info.phase === 'ovulation') return 'Estrogen peaks, then LH surges.';
+    return info.rawDay <= info.cl - 6 ? 'Progesterone is high.' : 'Both main hormones are falling.';
+  }
+  /* Compact hormone card for the Today screen. Tap to open the full chart. */
+  function hormoneToday(info) {
+    var cl = info.cl, od = cl - 14, W = 340, H = 130, x0 = 3, x1 = W - 3, yb = 118, yt = 16, i, t;
+    function X(d) { return x0 + (d - 1) / (cl - 1) * (x1 - x0); }
+    function Y(v) { return yb - v * (yb - yt); }
+    var svg = '';
+    HORMONES.forEach(function (hm) {
+      var line = '';
+      for (t = 1, i = 0; t <= cl + 0.001; t += 0.25, i++) line += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(hm.f(t, od)).toFixed(1);
+      svg += '<path d="' + line + '" fill="none" stroke="' + hm.hex + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+    });
+    var mx = X(Math.min(info.day, cl)).toFixed(1);
+    svg += '<line x1="' + mx + '" y1="' + (yt - 4) + '" x2="' + mx + '" y2="' + (yb + 6) + '" style="stroke:var(--ink)" stroke-width="2"/><circle cx="' + mx + '" cy="' + (yt - 4) + '" r="5.5" style="fill:var(--accent);stroke:var(--ink)" stroke-width="2"/>';
+    var bars = phaseLayout().map(function (p) {
+      var a = X(p.from - 0.5 < 1 ? 1 : p.from - 0.5), b = X(p.to + 0.5 > cl ? cl : p.to + 0.5);
+      return '<rect x="' + (a + 1).toFixed(1) + '" y="' + (yb + 14) + '" width="' + Math.max(2, b - a - 2).toFixed(1) + '" height="8" rx="4" fill="' + (p.key === info.phase ? PHASES[p.key].hex : PHASES[p.key].pale) + '"/>';
+    }).join('');
+    var legend = HORMONES.map(function (hm) { return '<span><i style="background:' + hm.hex + '"></i>' + tr(hm.key) + '</span>'; }).join('');
+    return '<section class="card hcard tap" data-act="hormones" role="button" tabindex="0" aria-label="' + tr('Your hormones') + '"><h2>' + tr('Your hormones') + '</h2><div class="legend">' + legend + '</div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '" class="hchart" role="img" aria-label="' + tr('Typical hormone levels across your cycle') + '">' + svg + bars + '</svg>' +
+      '<p class="hnote">' + tr(hormoneShortNote(info)) + '</p></section>';
+  }
   function viewToday() {
     var info = cycleInfo(todayIso());
     var h = '<div class="banner">' + seasonIco() + '<h1>' + tr('Today') + '</h1><small>' + esc(longToday()) + '</small></div>';
@@ -682,14 +718,15 @@
         '<p class="quiet">' + tr('Your data stays on this device.') + '</p>' + navBar('today');
     }
     var T = PHASE_TEXT[info.phase], ph = PHASES[info.phase];
-    var legend = phaseLayout().map(function (p) { return '<span><i style="background:' + PHASES[p.key].hex + '"></i>' + pl(p.key) + '</span>'; }).join('');
-    h += '<section class="hero phase-hero"><div class="ph-top"><div class="ring">' + moonRing(info, '', true) + '</div><div class="phase-txt">' + phaseTxt(info) + '</div></div>' +
-      '<button class="info-btn" data-act="hormones" aria-label="' + tr('Your hormones') + '">' + icon('info') + '</button></section>';
+    h += '<section class="hero phase-hero"><div class="ph-top"><div class="ring">' + moonRing(info, '', true) + '</div><div class="phase-txt">' + phaseTxt(info) + '</div></div></section>';
     if (isHormonal()) h += '<p class="quiet hbc"><b>' + tr('Hormonal method:') + '</b> ' + tr('phases are only a rough guide.') + '</p>';
-    var gTap = hasGroups(T, false);
-    h += '<section class="card combo"><div class="blk likely tap" data-act="learn" data-k="going" role="button" tabindex="0"><div class="bh"><h2>' + tr('What’s likely going on') + '</h2><span class="more">' + tr('Read more') + ' ' + icon('chevR') + '</span></div><p class="clamp">' + esc(tr(T.likely)) + '</p></div>' +
-      '<div class="blk doing' + (gTap ? ' tap" data-act="learn" data-k="do" role="button" tabindex="0' : '') + '"><div class="bh"><h2>' + tr('Worth doing') + '</h2>' + (gTap ? '<span class="more">' + tr('Read more') + ' ' + icon('chevR') + '</span>' : '') + '</div><div class="do-list">' +
-      T.todo.map(function (r) { var tx = tr(r[1]); return '<div class="do-row"><span class="tag ' + r[0] + '">' + tr(r[0]) + '</span><p>' + esc(T.know ? tx.split('. ')[0].replace(/\.$/, '') + '.' : tx) + '</p></div>'; }).join('') + '</div></div></section>';
+    var F = FOCUS[info.phase];
+    h += '<section class="focus"><small>' + tr('Today’s focus') + '</small><h2>' + esc(tr(F[0])) + '<br>' + esc(tr(F[1])) + '</h2><div class="fbtns">' +
+      [['Eat', 'bowl'], ['Move', 'pulse'], ['Sleep', 'moon'], ['Mind', 'heart']].map(function (b) {
+        return '<button data-act="learn" data-k="do"><span>' + icon(b[1]) + '</span>' + tr(b[0]) + '</button>';
+      }).join('') + '</div></section>';
+    h += hormoneToday(info);
+    h += '<button class="plink goinglink" data-act="learn" data-k="going">' + tr('What’s likely going on') + ' ' + icon('chevR') + '</button>';
     return h + navBar('today');
   }
 

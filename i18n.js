@@ -68,6 +68,18 @@
     ['Your data stays on this device.', 'I tuoi dati restano su questo dispositivo.'],
     ['Hormonal method:', 'Metodo ormonale:'], ['phases are only a rough guide.', 'le fasi sono solo indicative.'],
     ['What’s likely going on', 'Cosa sta probabilmente succedendo'], ['Read more', 'Altro'], ['Worth doing', 'Da fare'],
+    ['Your period is here', 'Il ciclo è arrivato'], ['Energy is building', 'L’energia sta crescendo'], ['Ovulation likely today', 'Ovulazione probabile oggi'], ['Ovulation is close', 'L’ovulazione è vicina'],
+    ['Today’s focus', 'Il focus di oggi'],
+    ['Rest first.', 'Prima riposa.'], ['Eat warm.', 'Mangia caldo.'],
+    ['Eat fresh.', 'Mangia fresco.'], ['Try something new.', 'Prova qualcosa di nuovo.'],
+    ['Eat colourful.', 'Mangia colorato.'], ['Go big.', 'Osa di più.'],
+    ['Eat regularly.', 'Mangia con regolarità.'], ['Keep it gentle.', 'Vai piano.'],
+    ['All hormones are at their lowest.', 'Tutti gli ormoni sono ai minimi.'],
+    ['Estrogen is climbing.', 'Gli estrogeni stanno salendo.'],
+    ['Estrogen peaks, then LH surges.', 'Gli estrogeni raggiungono il picco, poi sale l’LH.'],
+    ['Progesterone is high.', 'Il progesterone è alto.'],
+    ['Both main hormones are falling.', 'I due ormoni principali stanno calando.'],
+    ['Hormones are likely still low.', 'Gli ormoni sono probabilmente ancora bassi.'],
     ['More on what’s going on', 'Di più su cosa sta succedendo'], ['More on what to do', 'Di più su cosa fare'], ['You may notice', 'Potresti notare'],
 
     /* Log */
