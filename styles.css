@@ -630,3 +630,35 @@ h1, h2, .pwhen { font-family: var(--serif); }
 .hcard .legend i { margin-right: 4px; }
 .hcard .legend span { white-space: nowrap; }
 .hcard .legend { gap: 4px 10px; font-size: 12.5px; justify-content: space-between; }
+
+/* ---------- Today: fit any phone screen (no scrolling) ---------- */
+#app.today { box-sizing: border-box; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: 8px 14px calc(78px + env(safe-area-inset-bottom)); }
+#app.today > * { flex: 0 0 auto; }
+#app.today .banner { padding: 6px 18px 6px 8px; margin-bottom: 8px; }
+#app.today .banner .s-ico { width: 38px; height: 38px; }
+#app.today .banner h1 { font-size: 24px; }
+#app.today .banner small { font-size: 12.5px; }
+.phase-hero { padding: 8px 14px; margin-bottom: 8px; gap: 12px; border-radius: 24px; }
+.phase-hero .ring { flex: 0 0 min(120px, 17dvh); }
+.phase-hero .donut { max-width: min(120px, 17dvh); }
+.phase-hero .pwhen { font-size: clamp(18px, 2.9dvh, 24px); }
+.phase-hero .pwhen.sm { font-size: 16px; }
+.phase-hero .plabel { font-size: 11px; letter-spacing: 1.4px; }
+.focus { padding: 12px 16px 12px; margin-bottom: 8px; border-radius: 24px; }
+.focus small { font-size: 11px; margin-bottom: 2px; }
+.focus h2 { font-size: clamp(19px, 3.2dvh, 24px); margin-bottom: 10px; }
+.fbtns button { font-size: 13px; gap: 3px; }
+.fbtns button span { width: clamp(36px, 5.2dvh, 44px); height: clamp(36px, 5.2dvh, 44px); }
+.fbtns svg { width: 20px; height: 20px; }
+#app.today > .hcard { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; padding: 10px 14px 10px; margin-bottom: 0; border-radius: 24px; overflow: hidden; }
+.hcard h2 { font-size: 18px; }
+.hcard .legend { margin: 2px 0 6px; font-size: 12px; gap: 4px 8px; }
+.hwrap { position: relative; flex: 1 1 0; min-height: 36px; margin-top: 8px; }
+.hwrap .hchart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hwrap .mdot { position: absolute; top: -7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); box-sizing: border-box; }
+.hbars { display: flex; gap: 4px; margin-top: 8px; }
+.hbars i { height: 7px; border-radius: 4px; }
+.hcard .hnote { font-size: 14px; margin-top: 6px; }
+.goinglink { padding: 4px 0 0; font-size: 13px; }
+@media (max-height: 640px) { .hcard .hnote { display: none; } .goinglink { display: none; } }
+@media (max-height: 720px) { .goinglink { display: none; } }

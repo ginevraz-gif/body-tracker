@@ -686,26 +686,26 @@
     if (info.phase === 'ovulation') return 'Estrogen peaks, then LH surges.';
     return info.rawDay <= info.cl - 6 ? 'Progesterone is high.' : 'Both main hormones are falling.';
   }
-  /* Compact hormone card for the Today screen. Tap to open the full chart. */
+  /* Compact hormone card for the Today screen. Tap to open the full chart. The chart stretches to the space left on screen. */
   function hormoneToday(info) {
-    var cl = info.cl, od = cl - 14, W = 340, H = 130, x0 = 3, x1 = W - 3, yb = 118, yt = 16, i, t;
-    function X(d) { return x0 + (d - 1) / (cl - 1) * (x1 - x0); }
-    function Y(v) { return yb - v * (yb - yt); }
+    var cl = info.cl, od = cl - 14, W = 340, H = 100, i, t;
+    function X(d) { return (d - 1) / (cl - 1) * W; }
+    function Y(v) { return H - 2 - v * (H - 6); }
     var svg = '';
     HORMONES.forEach(function (hm) {
       var line = '';
       for (t = 1, i = 0; t <= cl + 0.001; t += 0.25, i++) line += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(hm.f(t, od)).toFixed(1);
-      svg += '<path d="' + line + '" fill="none" stroke="' + hm.hex + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+      svg += '<path d="' + line + '" fill="none" stroke="' + hm.hex + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
     });
-    var mx = X(Math.min(info.day, cl)).toFixed(1);
-    svg += '<line x1="' + mx + '" y1="' + (yt - 4) + '" x2="' + mx + '" y2="' + (yb + 6) + '" style="stroke:var(--ink)" stroke-width="2"/><circle cx="' + mx + '" cy="' + (yt - 4) + '" r="5.5" style="fill:var(--accent);stroke:var(--ink)" stroke-width="2"/>';
+    var mx = X(Math.min(info.day, cl));
+    svg += '<line x1="' + mx.toFixed(1) + '" y1="0" x2="' + mx.toFixed(1) + '" y2="' + H + '" style="stroke:var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>';
     var bars = phaseLayout().map(function (p) {
-      var a = X(p.from - 0.5 < 1 ? 1 : p.from - 0.5), b = X(p.to + 0.5 > cl ? cl : p.to + 0.5);
-      return '<rect x="' + (a + 1).toFixed(1) + '" y="' + (yb + 14) + '" width="' + Math.max(2, b - a - 2).toFixed(1) + '" height="8" rx="4" fill="' + (p.key === info.phase ? PHASES[p.key].hex : PHASES[p.key].pale) + '"/>';
+      return '<i style="flex:' + (p.to - p.from + 1) + ';background:' + (p.key === info.phase ? PHASES[p.key].hex : PHASES[p.key].pale) + '"></i>';
     }).join('');
     var legend = HORMONES.map(function (hm) { return '<span><i style="background:' + hm.hex + '"></i>' + tr(hm.key) + '</span>'; }).join('');
     return '<section class="card hcard tap" data-act="hormones" role="button" tabindex="0" aria-label="' + tr('Your hormones') + '"><h2>' + tr('Your hormones') + '</h2><div class="legend">' + legend + '</div>' +
-      '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '" class="hchart" role="img" aria-label="' + tr('Typical hormone levels across your cycle') + '">' + svg + bars + '</svg>' +
+      '<div class="hwrap"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="hchart" role="img" aria-label="' + tr('Typical hormone levels across your cycle') + '">' + svg + '</svg>' +
+      '<b class="mdot" style="left:' + (mx / W * 100).toFixed(2) + '%"></b></div><div class="hbars">' + bars + '</div>' +
       '<p class="hnote">' + tr(hormoneShortNote(info)) + '</p></section>';
   }
   function viewToday() {
