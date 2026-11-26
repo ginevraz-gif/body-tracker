@@ -62,10 +62,11 @@
     { id: 'cystitis', name: 'Cystitis', kind: 'pain', icon: 'bladder', tile: 'tile-lilac' },
     { id: 'seizure', name: 'Epileptic seizure', kind: 'seizure', icon: 'pulse', tile: 'tile-green', whereLabel: 'Type', where: ['Total', 'Partial'] },
     { id: 'tiredness', name: 'Tiredness', kind: 'custom', icon: 'moon', tile: 'tile-blue' },
-    { id: 'irritability', name: 'Irritability', kind: 'custom', icon: 'bolt', tile: 'tile-blue' }
+    { id: 'irritability', name: 'Irritability', kind: 'custom', icon: 'bolt', tile: 'tile-blue' },
+    { id: 'itching', name: 'Itching', kind: 'custom', icon: 'itch', tile: 'tile-pink' }
   ];
   function defaultDb() {
-    return { settings: { cycleLength: 28, periodLength: 5, birthControl: 'none' }, periodStarts: [], periodFlow: {}, periodEnds: [], issues: defaultIssues().concat(PRESETS.map(function (c) { var x = JSON.parse(JSON.stringify(c)); x.hidden = true; return x; })), entries: [] };
+    return { settings: { cycleLength: 28, periodLength: 5, birthControl: 'none' }, periodStarts: [], periodFlow: {}, periodEnds: [], issues: defaultIssues().concat(PRESETS.map(function (c) { var x = JSON.parse(JSON.stringify(c)); x.hidden = c.id !== 'itching'; return x; })), entries: [] };
   }
   function load() {
     try {
@@ -86,8 +87,8 @@
         });
         // Pre-create the library so every common pain is always in the log list.
         s.issues.forEach(function (i) { if (i.hidden === undefined) i.hidden = false; });
-        PRESETS.forEach(function (c) { if (!s.issues.some(function (i) { return i.id === c.id; })) { var x = JSON.parse(JSON.stringify(c)); x.hidden = true; s.issues.push(x); } });
-        var rank = function (i) { var p = ['period', 'poop'].indexOf(i.id); if (i.pinned) return p === -1 ? 2 : p; var o = ['back', 'headache', 'neck', 'cramps', 'breast', 'gut', 'cystitis', 'seizure', 'tiredness', 'irritability'].indexOf(i.id); return o === -1 ? 100 : 3 + o; };
+        PRESETS.forEach(function (c) { if (!s.issues.some(function (i) { return i.id === c.id; })) { var x = JSON.parse(JSON.stringify(c)); x.hidden = c.id !== 'itching'; s.issues.push(x); } });
+        var rank = function (i) { var p = ['period', 'poop'].indexOf(i.id); if (i.pinned) return p === -1 ? 2 : p; var o = ['back', 'headache', 'neck', 'cramps', 'breast', 'gut', 'cystitis', 'seizure', 'tiredness', 'irritability', 'itching'].indexOf(i.id); return o === -1 ? 100 : 3 + o; };
         s.issues.sort(function (a, b) { return s.customOrder && !a.pinned && !b.pinned ? 0 : rank(a) - rank(b); });
         return s;
       }
@@ -120,6 +121,7 @@
     minus: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
     grip: '<g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g>',
     leaf: '<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8"/>',
+    itch: '<path d="M5 8c2-2 4 2 6 0s4 2 6 0M5 13c2-2 4 2 6 0s4 2 6 0M5 18c2-2 4 2 6 0s4 2 6 0"/>',
     bowl: '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 4.500v2M12 3.500v3M15 4.500v2"/>',
     target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
     trend: '<path d="M3 17l6-6 4 4 8-8"/>',
@@ -703,7 +705,7 @@
       return '<i style="flex:' + (p.to - p.from + 1) + ';background:' + (p.key === info.phase ? PHASES[p.key].hex : PHASES[p.key].pale) + '"></i>';
     }).join('');
     var legend = HORMONES.map(function (hm) { return '<span><i style="background:' + hm.hex + '"></i>' + tr(hm.key) + '</span>'; }).join('');
-    return '<section class="card hcard tap" data-act="hormones" role="button" tabindex="0" aria-label="' + tr('Your hormones') + '"><h2>' + tr('Your hormones') + '</h2><div class="legend">' + legend + '</div>' +
+    return '<section class="card hcard tap" data-act="hormones" role="button" tabindex="0" aria-label="' + tr('Your hormones') + '"><div class="hhead"><h2>' + tr('Your hormones') + '</h2><button class="goinglink" data-act="learn" data-k="going">' + tr('What’s likely going on') + ' ' + icon('chevR') + '</button></div><div class="legend">' + legend + '</div>' +
       '<div class="hwrap"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="hchart" role="img" aria-label="' + tr('Typical hormone levels across your cycle') + '">' + svg + '</svg>' +
       '<b class="mdot" style="left:' + (mx / W * 100).toFixed(2) + '%"></b></div><div class="hbars">' + bars + '</div>' +
       '<p class="hnote">' + tr(hormoneShortNote(info)) + '</p></section>';
@@ -726,7 +728,6 @@
         return '<button data-act="learn" data-k="do"><span>' + icon(b[1]) + '</span>' + tr(b[0]) + '</button>';
       }).join('') + '</div></section>';
     h += hormoneToday(info);
-    h += '<button class="plink goinglink" data-act="learn" data-k="going">' + tr('What’s likely going on') + ' ' + icon('chevR') + '</button>';
     return h + navBar('today');
   }
 

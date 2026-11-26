@@ -263,7 +263,7 @@
 
     /* Phase text: luteal */
     ['Progesterone is high, then starts to fall. Energy and mood can dip, sleep gets lighter, and bloating or sore breasts are common.', 'Il progesterone è alto, poi comincia a scendere. Energia e umore possono calare, il sonno si fa più leggero e gonfiore o seno dolente sono comuni.'],
-    ['Sore breasts', 'Seno dolente'], ['Cravings', 'Voglie'], ['Lighter sleep', 'Sonno più leggero'], ['Low energy', 'Poca energia'], ['Irritability', 'Irritabilità'],
+    ['Sore breasts', 'Seno dolente'], ['Cravings', 'Voglie'], ['Lighter sleep', 'Sonno più leggero'], ['Low energy', 'Poca energia'], ['Irritability', 'Irritabilità'], ['Itching', 'Prurito'],
     ['Early: progesterone rises, so you feel warmer, sleepier and hungrier', 'Inizio: il progesterone sale, quindi senti più caldo, più sonno e più fame'],
     ['Digestion slows, so bloating and constipation are common', 'La digestione rallenta, quindi gonfiore e stitichezza sono comuni'],
     ['Late: hormones drop before your period, which can feel turbulent', 'Fine: gli ormoni calano prima del ciclo e può essere un periodo turbolento'],

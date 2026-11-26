@@ -662,3 +662,6 @@ h1, h2, .pwhen { font-family: var(--serif); }
 .goinglink { padding: 4px 0 0; font-size: 13px; }
 @media (max-height: 640px) { .hcard .hnote { display: none; } .goinglink { display: none; } }
 @media (max-height: 720px) { .goinglink { display: none; } }
+.hhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hhead h2 { flex: 0 0 auto; }
+.hhead .goinglink { display: inline-flex !important; width: auto; min-width: 0; padding: 4px 0; font-size: 12.5px; line-height: 1.2; text-align: right; }
